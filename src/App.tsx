@@ -1,15 +1,18 @@
+import { useRef } from 'react';
+import { PhaserGame, type IRefPhaserGame } from './PhaserGame';
 
+// import { IRefPhaserGame, PhaserGame } from './game/PhaserGame';
 
-export default function App() {
-	
-	const title = "Phaser Practice";
-	return(
-		<div className="flex items-center justify-center h-screen">
-			<h1 className="text-3xl font-bold underline">
-				{title}
-			</h1>
-		</div>
-	)
+function App() {
+  //  References to the PhaserGame component (game and scene are exposed)
+  const phaserRef = useRef<IRefPhaserGame | null>(null);
+
+  return (
+    <div id='app' className='h-screen w-full bg-[#242424] flex flex-col items-center justify-center gap-10 padding-10'>
+      <h1 className='text-4xl text-white font-bold'>Phaser 3 + React</h1>
+	  <PhaserGame ref={phaserRef} />
+    </div>
+  );
 }
 
-
+export default App;
